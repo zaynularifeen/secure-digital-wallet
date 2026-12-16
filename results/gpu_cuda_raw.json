@@ -1,0 +1,116 @@
+{
+  "requested_device": "gpu",
+  "device_actually_used": "Tesla T4",
+  "cuda_available": true,
+  "kernel_backend": "cuda-cpp-extension (custom kernels)",
+  "grid_block": {
+    "resize_block": [
+      16,
+      16
+    ],
+    "resize_grid": [
+      196,
+      "batch * channels"
+    ],
+    "normalize_block": 256,
+    "normalize_grid": "ceil(batch * channels * 224 * 224 / 256)"
+  },
+  "model_name": "Deepfake Image Detector (ViT, shivani1511/deepfake-image-detector-new-latest-v2)",
+  "images_measured": 8,
+  "warmup_s": 5.609,
+  "median_preprocess_ms": 1.4,
+  "median_inference_ms": 23.25,
+  "median_gpu_event_ms": 23.213,
+  "median_host_to_device_ms": 0.084,
+  "median_device_to_host_ms": 0.108,
+  "median_total_ms": 26.438,
+  "scores": [
+    25.63,
+    26.76,
+    26.67,
+    27.37,
+    23.68,
+    24.78,
+    25.39,
+    24.23
+  ],
+  "statuses": [
+    "complete",
+    "complete",
+    "complete",
+    "complete",
+    "complete",
+    "complete",
+    "complete",
+    "complete"
+  ],
+  "analysis_complete": 8,
+  "sync": "torch.cuda.synchronize() + CUDA events where CUDA is available",
+  "measured_at": "2026-12-15T23:52:51.089367+00:00",
+  "timings": [
+    {
+      "host_to_device_ms": 0.095,
+      "preprocess_ms": 1.719,
+      "gpu_event_ms": 23.257,
+      "inference_ms": 23.293,
+      "device_to_host_ms": 0.117,
+      "total_ms": 26.882
+    },
+    {
+      "host_to_device_ms": 0.08,
+      "preprocess_ms": 1.371,
+      "gpu_event_ms": 23.246,
+      "inference_ms": 23.275,
+      "device_to_host_ms": 0.093,
+      "total_ms": 26.529
+    },
+    {
+      "host_to_device_ms": 0.079,
+      "preprocess_ms": 1.261,
+      "gpu_event_ms": 23.192,
+      "inference_ms": 23.219,
+      "device_to_host_ms": 0.112,
+      "total_ms": 26.216
+    },
+    {
+      "host_to_device_ms": 0.074,
+      "preprocess_ms": 1.314,
+      "gpu_event_ms": 23.184,
+      "inference_ms": 23.228,
+      "device_to_host_ms": 0.092,
+      "total_ms": 26.346
+    },
+    {
+      "host_to_device_ms": 0.088,
+      "preprocess_ms": 1.236,
+      "gpu_event_ms": 23.583,
+      "inference_ms": 23.637,
+      "device_to_host_ms": 0.119,
+      "total_ms": 26.684
+    },
+    {
+      "host_to_device_ms": 0.089,
+      "preprocess_ms": 1.429,
+      "gpu_event_ms": 23.235,
+      "inference_ms": 23.271,
+      "device_to_host_ms": 0.095,
+      "total_ms": 26.856
+    },
+    {
+      "host_to_device_ms": 0.081,
+      "preprocess_ms": 1.455,
+      "gpu_event_ms": 13.752,
+      "inference_ms": 13.793,
+      "device_to_host_ms": 0.105,
+      "total_ms": 17.057
+    },
+    {
+      "host_to_device_ms": 0.096,
+      "preprocess_ms": 1.683,
+      "gpu_event_ms": 14.135,
+      "inference_ms": 14.173,
+      "device_to_host_ms": 0.123,
+      "total_ms": 18.946
+    }
+  ]
+}

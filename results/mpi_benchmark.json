@@ -1,0 +1,463 @@
+{
+  "generated_at": "2026-12-14T17:11:03.489066+00:00",
+  "project": "SecureDigitalWallet CS426 Assignment 3",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "mpi_executable": "mpiexec",
+    "mpiexec_found": true,
+    "candidate_count": 188,
+    "matching_algorithm": "SHA-256 exact + 64-bit pHash Hamming similarity, 60% threshold",
+    "timing_source": "MPI.Wtime() including result collection"
+  },
+  "scope_validation": {
+    "general": {
+      "mode": "general",
+      "selected_sources": [
+        "surface-public-gallery",
+        "surface-news-archive",
+        "social-facebook-dataset",
+        "social-instagram-dataset",
+        "deep-repository-alpha",
+        "deep-repository-beta",
+        "dark-ti-feed",
+        "dark-simulated-tor"
+      ],
+      "candidate_count": 188,
+      "unavailable_sources": [
+        "surface-news-archive",
+        "deep-repository-beta"
+      ],
+      "all_four_categories": true
+    },
+    "custom": {
+      "mode": "custom",
+      "selected_sources": [
+        "surface-public-gallery",
+        "dark-simulated-tor"
+      ],
+      "candidate_count": 48,
+      "categories": [
+        "dark_web",
+        "surface_web"
+      ],
+      "restricted_to_selection": true,
+      "smaller_than_general": true
+    },
+    "invalid_selection": {
+      "ids": [],
+      "error": "Unknown source(s): not-a-real-source",
+      "rejected": true
+    }
+  },
+  "trials": [
+    {
+      "ranks": 1,
+      "trial": 1,
+      "mode": "general",
+      "wall_s": 0.33014,
+      "compute_max_s": 0.323952,
+      "broadcast_s": 0.001682,
+      "scatter_s": 0.002587,
+      "collect_s": 0.000883,
+      "communication_bytes": 112168,
+      "load_balance": 1.0,
+      "candidate_count": 188,
+      "execution": "mpi4py / MPI_COMM_WORLD",
+      "qualified": 20,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 188,
+          "qualified": 20,
+          "compute_s": 0.323952,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ranks": 1,
+      "trial": 2,
+      "mode": "custom",
+      "wall_s": 0.103841,
+      "compute_max_s": 0.102814,
+      "broadcast_s": 0.000138,
+      "scatter_s": 0.000433,
+      "collect_s": 0.000219,
+      "communication_bytes": 30103,
+      "load_balance": 1.0,
+      "candidate_count": 48,
+      "execution": "mpi4py / MPI_COMM_WORLD",
+      "qualified": 8,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 48,
+          "qualified": 8,
+          "compute_s": 0.102814,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ranks": 1,
+      "trial": 3,
+      "mode": "general",
+      "wall_s": 0.275179,
+      "compute_max_s": 0.272248,
+      "broadcast_s": 0.000159,
+      "scatter_s": 0.001554,
+      "collect_s": 0.000352,
+      "communication_bytes": 112168,
+      "load_balance": 1.0,
+      "candidate_count": 188,
+      "execution": "mpi4py / MPI_COMM_WORLD",
+      "qualified": 20,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 188,
+          "qualified": 20,
+          "compute_s": 0.272248,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ranks": 2,
+      "trial": 1,
+      "mode": "general",
+      "wall_s": 0.192438,
+      "compute_max_s": 0.187328,
+      "broadcast_s": 0.000749,
+      "scatter_s": 0.003301,
+      "collect_s": 0.000377,
+      "communication_bytes": 112170,
+      "load_balance": 1.0,
+      "candidate_count": 188,
+      "execution": "mpi4py / MPI_COMM_WORLD",
+      "qualified": 20,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 94,
+          "qualified": 20,
+          "compute_s": 0.187328,
+          "errors": 0
+        },
+        {
+          "rank": 1,
+          "candidates": 94,
+          "qualified": 0,
+          "compute_s": 0.170424,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ranks": 2,
+      "trial": 2,
+      "mode": "custom",
+      "wall_s": 0.075482,
+      "compute_max_s": 0.073572,
+      "broadcast_s": 0.000377,
+      "scatter_s": 0.001105,
+      "collect_s": 0.000279,
+      "communication_bytes": 30105,
+      "load_balance": 1.0,
+      "candidate_count": 48,
+      "execution": "mpi4py / MPI_COMM_WORLD",
+      "qualified": 8,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 24,
+          "qualified": 8,
+          "compute_s": 0.073572,
+          "errors": 0
+        },
+        {
+          "rank": 1,
+          "candidates": 24,
+          "qualified": 0,
+          "compute_s": 0.069502,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ranks": 2,
+      "trial": 3,
+      "mode": "general",
+      "wall_s": 0.182042,
+      "compute_max_s": 0.178926,
+      "broadcast_s": 0.000319,
+      "scatter_s": 0.001975,
+      "collect_s": 0.000361,
+      "communication_bytes": 112170,
+      "load_balance": 1.0,
+      "candidate_count": 188,
+      "execution": "mpi4py / MPI_COMM_WORLD",
+      "qualified": 20,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 94,
+          "qualified": 20,
+          "compute_s": 0.178926,
+          "errors": 0
+        },
+        {
+          "rank": 1,
+          "candidates": 94,
+          "qualified": 0,
+          "compute_s": 0.163278,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ranks": 4,
+      "trial": 1,
+      "mode": "general",
+      "wall_s": 0.159253,
+      "compute_max_s": 0.155244,
+      "broadcast_s": 0.000518,
+      "scatter_s": 0.002452,
+      "collect_s": 0.000574,
+      "communication_bytes": 112174,
+      "load_balance": 1.0,
+      "candidate_count": 188,
+      "execution": "mpi4py / MPI_COMM_WORLD",
+      "qualified": 20,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 47,
+          "qualified": 20,
+          "compute_s": 0.155244,
+          "errors": 0
+        },
+        {
+          "rank": 1,
+          "candidates": 47,
+          "qualified": 0,
+          "compute_s": 0.139887,
+          "errors": 0
+        },
+        {
+          "rank": 2,
+          "candidates": 47,
+          "qualified": 0,
+          "compute_s": 0.136092,
+          "errors": 0
+        },
+        {
+          "rank": 3,
+          "candidates": 47,
+          "qualified": 0,
+          "compute_s": 0.142978,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ranks": 4,
+      "trial": 2,
+      "mode": "custom",
+      "wall_s": 0.110095,
+      "compute_max_s": 0.106479,
+      "broadcast_s": 0.000638,
+      "scatter_s": 0.001688,
+      "collect_s": 0.004719,
+      "communication_bytes": 30109,
+      "load_balance": 1.0,
+      "candidate_count": 48,
+      "execution": "mpi4py / MPI_COMM_WORLD",
+      "qualified": 8,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 12,
+          "qualified": 8,
+          "compute_s": 0.102901,
+          "errors": 0
+        },
+        {
+          "rank": 1,
+          "candidates": 12,
+          "qualified": 0,
+          "compute_s": 0.106479,
+          "errors": 0
+        },
+        {
+          "rank": 2,
+          "candidates": 12,
+          "qualified": 0,
+          "compute_s": 0.090607,
+          "errors": 0
+        },
+        {
+          "rank": 3,
+          "candidates": 12,
+          "qualified": 0,
+          "compute_s": 0.09203,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ranks": 4,
+      "trial": 3,
+      "mode": "general",
+      "wall_s": 0.192396,
+      "compute_max_s": 0.185737,
+      "broadcast_s": 0.000653,
+      "scatter_s": 0.004299,
+      "collect_s": 0.000836,
+      "communication_bytes": 112174,
+      "load_balance": 1.0,
+      "candidate_count": 188,
+      "execution": "mpi4py / MPI_COMM_WORLD",
+      "qualified": 20,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 47,
+          "qualified": 20,
+          "compute_s": 0.185737,
+          "errors": 0
+        },
+        {
+          "rank": 1,
+          "candidates": 47,
+          "qualified": 0,
+          "compute_s": 0.163909,
+          "errors": 0
+        },
+        {
+          "rank": 2,
+          "candidates": 47,
+          "qualified": 0,
+          "compute_s": 0.156645,
+          "errors": 0
+        },
+        {
+          "rank": 3,
+          "candidates": 47,
+          "qualified": 0,
+          "compute_s": 0.161403,
+          "errors": 0
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "ranks": 1,
+      "trials": 3,
+      "median_wall_s": 0.275179,
+      "min_wall_s": 0.103841,
+      "max_wall_s": 0.33014,
+      "speedup": 1.0,
+      "ideal_speedup": 1,
+      "efficiency_pct": 100.0,
+      "median_compute_max_s": 0.272248,
+      "median_communication_bytes": 112168,
+      "communication_overhead_s": 0.002931,
+      "median_load_balance": 1.0,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 188,
+          "qualified": 20,
+          "compute_s": 0.272248,
+          "errors": 0
+        }
+      ],
+      "execution": "mpi4py / MPI_COMM_WORLD"
+    },
+    {
+      "ranks": 2,
+      "trials": 3,
+      "median_wall_s": 0.182042,
+      "min_wall_s": 0.075482,
+      "max_wall_s": 0.192438,
+      "speedup": 1.512,
+      "ideal_speedup": 2,
+      "efficiency_pct": 75.6,
+      "median_compute_max_s": 0.178926,
+      "median_communication_bytes": 112170,
+      "communication_overhead_s": 0.003116,
+      "median_load_balance": 1.0,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 94,
+          "qualified": 20,
+          "compute_s": 0.178926,
+          "errors": 0
+        },
+        {
+          "rank": 1,
+          "candidates": 94,
+          "qualified": 0,
+          "compute_s": 0.163278,
+          "errors": 0
+        }
+      ],
+      "execution": "mpi4py / MPI_COMM_WORLD"
+    },
+    {
+      "ranks": 4,
+      "trials": 3,
+      "median_wall_s": 0.159253,
+      "min_wall_s": 0.110095,
+      "max_wall_s": 0.192396,
+      "speedup": 1.728,
+      "ideal_speedup": 4,
+      "efficiency_pct": 43.2,
+      "median_compute_max_s": 0.155244,
+      "median_communication_bytes": 112174,
+      "communication_overhead_s": 0.004009,
+      "median_load_balance": 1.0,
+      "rank_workload": [
+        {
+          "rank": 0,
+          "candidates": 47,
+          "qualified": 20,
+          "compute_s": 0.185737,
+          "errors": 0
+        },
+        {
+          "rank": 1,
+          "candidates": 47,
+          "qualified": 0,
+          "compute_s": 0.163909,
+          "errors": 0
+        },
+        {
+          "rank": 2,
+          "candidates": 47,
+          "qualified": 0,
+          "compute_s": 0.156645,
+          "errors": 0
+        },
+        {
+          "rank": 3,
+          "candidates": 47,
+          "qualified": 0,
+          "compute_s": 0.161403,
+          "errors": 0
+        }
+      ],
+      "execution": "mpi4py / MPI_COMM_WORLD"
+    }
+  ],
+  "notes": [
+    "Wall time is measured inside MPI (excludes mpiexec startup).",
+    "For small workloads, process startup and collectives dominate; speedup need not be linear.",
+    "Custom Scan trials use a restricted source subset; General Scan uses all four categories."
+  ]
+}

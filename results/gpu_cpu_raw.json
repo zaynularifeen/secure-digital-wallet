@@ -1,0 +1,100 @@
+{
+  "requested_device": "cpu",
+  "device_actually_used": "CPU only",
+  "cuda_available": false,
+  "kernel_backend": "cpu-fallback (no NVIDIA GPU visible to PyTorch)",
+  "grid_block": {
+    "resize_block": [
+      16,
+      16
+    ],
+    "resize_grid": [
+      196,
+      "batch * channels"
+    ],
+    "normalize_block": 256,
+    "normalize_grid": "ceil(batch * channels * 224 * 224 / 256)"
+  },
+  "model_name": "Deepfake Image Detector (ViT, shivani1511/deepfake-image-detector-new-latest-v2)",
+  "images_measured": 8,
+  "warmup_s": 16.614,
+  "median_preprocess_ms": 554.419,
+  "median_inference_ms": 551.881,
+  "median_gpu_event_ms": 0.0,
+  "median_host_to_device_ms": 0.0,
+  "median_device_to_host_ms": 0.0,
+  "median_total_ms": 554.461,
+  "scores": [
+    25.63,
+    26.76,
+    26.67,
+    27.37,
+    23.68,
+    24.78,
+    25.39,
+    24.23
+  ],
+  "statuses": [
+    "complete",
+    "complete",
+    "complete",
+    "complete",
+    "complete",
+    "complete",
+    "complete",
+    "complete"
+  ],
+  "analysis_complete": 8,
+  "sync": "torch.cuda.synchronize() + CUDA events where CUDA is available",
+  "measured_at": "2026-12-15T23:52:42.196599+00:00",
+  "timings": [
+    {
+      "preprocess_ms": 391.07,
+      "inference_ms": 389.763,
+      "device_to_host_ms": 0.0,
+      "total_ms": 391.106
+    },
+    {
+      "preprocess_ms": 560.687,
+      "inference_ms": 559.432,
+      "device_to_host_ms": 0.0,
+      "total_ms": 560.717
+    },
+    {
+      "preprocess_ms": 558.937,
+      "inference_ms": 556.559,
+      "device_to_host_ms": 0.0,
+      "total_ms": 558.988
+    },
+    {
+      "preprocess_ms": 568.657,
+      "inference_ms": 566.683,
+      "device_to_host_ms": 0.0,
+      "total_ms": 568.691
+    },
+    {
+      "preprocess_ms": 539.472,
+      "inference_ms": 537.576,
+      "device_to_host_ms": 0.0,
+      "total_ms": 539.503
+    },
+    {
+      "preprocess_ms": 549.902,
+      "inference_ms": 547.203,
+      "device_to_host_ms": 0.0,
+      "total_ms": 549.934
+    },
+    {
+      "preprocess_ms": 516.416,
+      "inference_ms": 514.319,
+      "device_to_host_ms": 0.0,
+      "total_ms": 516.447
+    },
+    {
+      "preprocess_ms": 595.912,
+      "inference_ms": 593.957,
+      "device_to_host_ms": 0.0,
+      "total_ms": 595.944
+    }
+  ]
+}

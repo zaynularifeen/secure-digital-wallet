@@ -1,0 +1,3 @@
+configuration,device,backend,preprocess_ms,inference_ms,total_ms,speedup_vs_cpu,evidence
+CPU,CPU only,cpu-fallback (no NVIDIA GPU visible to PyTorch),554.419,551.881,554.461,1.0,collected
+CUDA,Tesla T4,cuda-cpp-extension (custom kernels),1.4,23.25,26.438,20.972,collected

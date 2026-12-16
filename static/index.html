@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="SecureDigitalWallet — an authenticated image vault with authorized test-corpus search, deepfake scoring, EXIF forensics and a hash-linked audit trail.">
+  <meta name="theme-color" content="#080d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>SecureDigitalWallet — Digital Image Vault</title>
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Toast / notification region -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ============================= AUTH SCREEN ============================= -->
+  <div id="auth-view" class="auth-view">
+    <div class="auth-shell">
+      <section class="auth-brand" aria-labelledby="auth-brand-title">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img"><path d="M24 3 42 11v13c0 11-7.6 18.3-18 21-10.4-2.7-18-10-18-21V11L24 3Z"/><path d="M17 24.5 22 30l9-11"/></svg>
+        </div>
+        <p class="eyebrow">CS426 · Secure Systems Project</p>
+        <h1 id="auth-brand-title">Secure<span>Digital</span>Wallet</h1>
+        <p class="brand-lede">A controlled digital image vault with MPI-backed similarity search, GPU model scoring, forensic metadata inspection, and a tamper-evident audit chain.</p>
+        <ul class="feature-list">
+          <li><span class="feature-dot" aria-hidden="true"></span> Content hashing &amp; perceptual fingerprints</li>
+          <li><span class="feature-dot" aria-hidden="true"></span> Distributed source catalogue search</li>
+          <li><span class="feature-dot" aria-hidden="true"></span> Deepfake model output &amp; EXIF forensics</li>
+          <li><span class="feature-dot" aria-hidden="true"></span> Hash-linked audit trail &amp; evidence packages</li>
+        </ul>
+        <div class="auth-disclaimer" role="note">
+          <strong>Research demonstration only.</strong> All image sources are authorized or simulated. Similarity, model scores and reports are advisory outputs — not identity proof or legal findings.
+        </div>
+      </section>
+
+      <section class="auth-card-wrap" aria-label="Account access">
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="auth-tab is-active" id="tab-login" role="tab" aria-selected="true" aria-controls="auth-panel" data-auth-mode="login">Sign in</button>
+            <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="auth-panel" data-auth-mode="register">Create account</button>
+          </div>
+
+          <div id="auth-panel" class="auth-panel" role="tabpanel" aria-labelledby="tab-login">
+            <h2 id="auth-title">Welcome back</h2>
+            <p id="auth-subtitle" class="muted">Sign in to access your vault.</p>
+
+            <div id="auth-alert" class="banner banner-error" hidden role="alert"></div>
+
+            <form id="auth-form" novalidate>
+              <div class="field register-only" hidden>
+                <label for="auth-display-name">Display name</label>
+                <input id="auth-display-name" name="display_name" type="text" autocomplete="nickname" placeholder="Investigator name" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="auth-email">Email address</label>
+                <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </div>
+              <div class="field">
+                <label for="auth-password">Password</label>
+                <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required minlength="8">
+                <p class="field-hint register-only" hidden>Use at least 8 characters.</p>
+              </div>
+              <button id="auth-submit" class="btn btn-primary btn-block" type="submit">Sign in</button>
+            </form>
+
+            <p class="auth-footnote">Sessions use HttpOnly cookies with CSRF protection. No bearer token is stored in browser storage.</p>
+          </div>
+        </div>
+        <p class="auth-legal">Authorized / simulated data only · No automatic external reporting</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============================= APP SCREEN ============================= -->
+  <div id="app-view" class="app-view" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 3 42 11v13c0 11-7.6 18.3-18 21-10.4-2.7-18-10-18-21V11L24 3Z"/><path d="M17 24.5 22 30l9-11"/></svg>
+          </div>
+          <div>
+            <p class="brand-title">Secure<span>Digital</span>Wallet</p>
+            <p class="brand-sub">Digital image vault · project build</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="health-badges" id="health-badges" aria-label="Backend capability status">
+            <span class="badge badge-muted" data-health>mpi: checking…</span>
+            <span class="badge badge-muted" data-health>gpu: checking…</span>
+            <span class="badge badge-muted" data-health>api: checking…</span>
+          </div>
+          <div class="user-chip">
+            <span class="avatar" id="user-avatar" aria-hidden="true">?</span>
+            <span class="user-meta">
+              <span class="user-name" id="user-name">—</span>
+              <span class="user-email" id="user-email">—</span>
+            </span>
+          </div>
+          <button id="install-app-btn" class="btn btn-outline btn-sm" type="button" hidden>Install app</button>
+          <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="global-banner-slot" aria-live="polite"></div>
+    <div id="demo-banner" class="demo-banner" hidden role="note">
+      <strong>Public demo.</strong> All records are simulated in your browser. MPI, CUDA and encrypted storage run in the full local build; nothing is uploaded from this page.
+    </div>
+
+    <div class="layout">
+      <nav class="sidebar" aria-label="Sections">
+        <p class="sidebar-label">Workspace</p>
+        <button type="button" class="nav-item is-active" data-section="dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">◫</span> Dashboard</button>
+        <button type="button" class="nav-item" data-section="vault"><span class="nav-icon" aria-hidden="true">▦</span> Vault</button>
+        <button type="button" class="nav-item" data-section="scan"><span class="nav-icon" aria-hidden="true">◎</span> Scan</button>
+        <button type="button" class="nav-item" data-section="results"><span class="nav-icon" aria-hidden="true">≡</span> Results</button>
+        <button type="button" class="nav-item" data-section="evidence"><span class="nav-icon" aria-hidden="true">▤</span> Evidence &amp; reporting</button>
+        <button type="button" class="nav-item" data-section="integrity"><span class="nav-icon" aria-hidden="true">⛓</span> Integrity</button>
+        <button type="button" class="nav-item" data-section="security"><span class="nav-icon" aria-hidden="true">⚿</span> Security</button>
+        <div class="sidebar-note">
+          <span class="note-label">Scope notice</span>
+          <p>Authorized / simulated sources. Similarity at 60% is a project rule, not identity proof. Model scores are advisory. No data is sent to any authority.</p>
+        </div>
+      </nav>
+
+      <main id="main-content" class="content">
+        <!-- ---------------------------- DASHBOARD ---------------------------- -->
+        <section class="section is-active" id="section-dashboard" data-panel="dashboard" aria-labelledby="dashboard-title">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">00 / Overview</p>
+              <h1 id="dashboard-title">Workspace dashboard</h1>
+              <p class="page-sub">Live counts, search distribution, advisory model-score bands and recent account activity.</p>
+            </div>
+            <button id="refresh-dashboard-btn" class="btn btn-outline btn-sm" type="button">↻ Refresh</button>
+          </div>
+
+          <div class="stat-grid" id="dashboard-stats"><div class="stat-card muted">Loading overview…</div></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-head"><h2>Matches by source category</h2><span class="badge badge-info" id="audit-overview-badge">checking…</span></div>
+              <div id="category-chart" class="chart"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Deepfake score bands</h2></div>
+              <div id="deepfake-chart" class="chart"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Recent scans</h2></div>
+              <div id="recent-activity" class="table-wrap"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Account activity</h2></div>
+              <div id="security-activity"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ------------------------------ VAULT ------------------------------ -->
+        <section class="section" id="section-vault" data-panel="vault" aria-labelledby="vault-title" hidden>
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">01 / Collection</p>
+              <h1 id="vault-title">Image vault</h1>
+              <p class="page-sub">Upload images to compute their SHA-256 and pHash fingerprints. Accepted: PNG, JPG, JPEG, WEBP, BMP · up to 10 MB each.</p>
+            </div>
+            <button id="refresh-images-btn" class="btn btn-outline btn-sm" type="button">↻ Refresh</button>
+          </div>
+
+          <div class="card upload-card">
+            <div class="card-head">
+              <h2>Add images</h2>
+              <span class="muted small">Client and server enforce the same limits</span>
+            </div>
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose images or drop files here">
+              <input id="file-input" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,image/png,image/jpeg,image/webp,image/bmp" multiple hidden>
+              <div class="dropzone-inner">
+                <div class="dropzone-icon" aria-hidden="true">⇪</div>
+                <p class="dropzone-title">Drag &amp; drop images here</p>
+                <p class="muted small">or <span class="link-like">browse files</span> · multiple files supported</p>
+              </div>
+            </div>
+            <div id="upload-status" class="upload-status" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Stored images <span id="image-count" class="count-pill">0</span></h2>
+              <span class="muted small">Digests are shown in full for verification</span>
+            </div>
+            <div id="images-alert" hidden></div>
+            <div id="images-container" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- ------------------------------ SCAN ------------------------------ -->
+        <section class="section" id="section-scan" data-panel="scan" aria-labelledby="scan-title" hidden>
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">02 / Investigation</p>
+              <h1 id="scan-title">Run a scan</h1>
+              <p class="page-sub">Compare a vault image against registered sources using MPI workers, then score matches for manipulation indicators.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Scan configuration</h2></div>
+            <div id="scan-alert" hidden></div>
+            <form id="scan-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="scan-image">Image to scan</label>
+                  <select id="scan-image" name="image_id" required>
+                    <option value="">Select an image…</option>
+                  </select>
+                  <p class="field-hint" id="scan-image-hint">Upload an image in the Vault first.</p>
+                </div>
+                <div class="field">
+                  <span class="field-label">Scan mode</span>
+                  <div class="segmented" role="radiogroup" aria-label="Scan mode">
+                    <label class="segment"><input type="radio" name="scan-mode" value="general" checked><span>General</span></label>
+                    <label class="segment"><input type="radio" name="scan-mode" value="custom"><span>Custom</span></label>
+                  </div>
+                  <p class="field-hint">General searches all available sources.</p>
+                </div>
+                <div class="field">
+                  <label for="scan-threshold">Similarity threshold (%)</label>
+                  <input id="scan-threshold" name="threshold" type="number" min="1" max="100" step="1" value="60" required>
+                  <p class="field-hint">Default 60% — a project rule for candidate matches, not identity proof.</p>
+                </div>
+              </div>
+
+              <div id="custom-sources" class="custom-sources" hidden>
+                <div class="custom-sources-head">
+                  <h3>Source selection</h3>
+                  <div class="source-actions">
+                    <button type="button" class="link-btn" id="select-all-sources">Select all available</button>
+                    <button type="button" class="link-btn" id="clear-sources">Clear</button>
+                  </div>
+                </div>
+                <p class="muted small" id="sources-status">Loading source catalogue…</p>
+                <div id="source-groups" class="source-groups"></div>
+              </div>
+
+              <div class="form-actions">
+                <button id="scan-submit" class="btn btn-primary" type="submit">Start scan</button>
+                <span class="muted small" id="scan-helper">No images available yet.</span>
+              </div>
+            </form>
+          </div>
+
+          <div id="scan-progress-card" class="card progress-card" hidden>
+            <div class="card-head">
+              <h2>Scan in progress</h2>
+              <span id="scan-progress-badge" class="badge badge-info">queued</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scan-progress-track">
+              <div class="progress-fill" id="scan-progress-fill" style="width:0%"></div>
+            </div>
+            <p class="muted small" id="scan-progress-label">Waiting for worker…</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Scan history</h2>
+              <button id="refresh-scans-btn" class="btn btn-outline btn-sm" type="button">↻ Refresh</button>
+            </div>
+            <div id="scans-alert" hidden></div>
+            <div id="scans-container" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- ----------------------------- RESULTS ---------------------------- -->
+        <section class="section" id="section-results" data-panel="results" aria-labelledby="results-title" hidden>
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">03 / Findings</p>
+              <h1 id="results-title">Scan results</h1>
+              <p class="page-sub">Advisory signals only. A similarity match is a candidate lead; it does not establish identity.</p>
+            </div>
+            <div class="head-actions">
+              <label class="inline-label" for="results-select">Scan</label>
+              <select id="results-select" class="select-sm"><option value="">No completed scans</option></select>
+            </div>
+          </div>
+
+          <div id="results-alert" hidden></div>
+          <div id="results-empty" class="empty-state card">
+            <div class="empty-icon" aria-hidden="true">⌕</div>
+            <h2>No results loaded</h2>
+            <p>Complete a scan, then select it above to inspect matches, model output and forensic metadata.</p>
+          </div>
+          <div id="results-content" hidden>
+            <div class="stat-grid" id="result-stats"></div>
+
+            <div class="card">
+              <div class="card-head"><h2>Scan summary</h2><span id="results-status-badge" class="badge badge-muted">—</span></div>
+              <div id="results-summary" class="detail-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Matches <span id="match-count" class="count-pill">0</span></h2>
+                <span class="muted small">Select a row to expand forensic details</span>
+              </div>
+              <div id="matches-container" class="table-wrap"></div>
+            </div>
+
+            <div class="disclaimer-strip" role="note">
+              <strong>Interpretation limits.</strong> The 60% pHash threshold is a configurable project rule, not a biometric or identity determination. Deepfake scores are model outputs with uncertainty — not proof of manipulation. EXIF fields can be absent or stripped without implying wrongdoing.
+            </div>
+          </div>
+        </section>
+
+        <!-- -------------------------- EVIDENCE ------------------------------ -->
+        <section class="section" id="section-evidence" data-panel="evidence" aria-labelledby="evidence-title" hidden>
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">04 / Package &amp; report</p>
+              <h1 id="evidence-title">Evidence &amp; reporting</h1>
+              <p class="page-sub">Bundle a completed scan into a downloadable package, or preview a simulated authority report.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Evidence package</h2></div>
+            <div class="field">
+              <label for="evidence-scan">Completed scan</label>
+              <select id="evidence-scan"><option value="">Select a scan…</option></select>
+            </div>
+            <div class="form-actions">
+              <button id="generate-evidence-btn" class="btn btn-primary" type="button">Generate evidence package</button>
+              <span class="muted small">Package is created locally by the backend.</span>
+            </div>
+            <div id="evidence-alert" hidden></div>
+            <div id="evidence-result" class="result-panel" hidden></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Report to NCCIA <span class="badge badge-warn">simulated</span></h2></div>
+            <p class="muted">This action creates a local demonstration record only. <strong>No data is transmitted to any authority.</strong> The generated reference is not a real case number.</p>
+            <div class="field">
+              <label for="report-scan">Scan to report</label>
+              <select id="report-scan"><option value="">Select a scan…</option></select>
+            </div>
+            <div class="form-actions">
+              <button id="open-report-btn" class="btn btn-outline" type="button">Open report dialog</button>
+            </div>
+            <div id="report-alert" hidden></div>
+            <div id="report-result" class="result-panel" hidden></div>
+          </div>
+        </section>
+
+        <!-- --------------------------- INTEGRITY ---------------------------- -->
+        <section class="section" id="section-integrity" data-panel="integrity" aria-labelledby="integrity-title" hidden>
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">05 / Trust</p>
+              <h1 id="integrity-title">Audit integrity</h1>
+              <p class="page-sub">The audit log is chained by hashes. Verification recomputes every link in sequence.</p>
+            </div>
+            <button id="refresh-audit-btn" class="btn btn-outline btn-sm" type="button">↻ Refresh</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Chain status</h2><span id="audit-badge" class="badge badge-muted">not checked</span></div>
+            <div id="audit-alert" hidden></div>
+            <div class="form-actions">
+              <button id="verify-audit-btn" class="btn btn-primary" type="button">Verify audit chain</button>
+              <button id="tamper-demo-btn" class="btn btn-outline" type="button">Run tamper demo</button>
+              <span class="muted small">Demo mutates a copy — the live chain is left untouched.</span>
+            </div>
+            <div id="tamper-result" class="result-panel" hidden></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Audit entries <span id="audit-count" class="count-pill">0</span></h2>
+              <div class="head-actions">
+                <button id="export-audit-json" class="btn btn-outline btn-sm" type="button">Export JSON</button>
+                <button id="export-audit-csv" class="btn btn-outline btn-sm" type="button">Export CSV</button>
+              </div>
+            </div>
+            <div id="audit-container" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- ---------------------------- SECURITY ----------------------------- -->
+        <section class="section" id="section-security" data-panel="security" aria-labelledby="security-title" hidden>
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">06 / Account</p>
+              <h1 id="security-title">Security settings</h1>
+              <p class="page-sub">Review active sessions, revoke devices and update your password. Session cookies are HttpOnly and writes require a CSRF token.</p>
+            </div>
+            <button id="refresh-sessions-btn" class="btn btn-outline btn-sm" type="button">↻ Refresh</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Active sessions</h2>
+              <button id="revoke-all-btn" class="btn btn-danger btn-sm" type="button">Revoke all</button>
+            </div>
+            <p class="muted small" id="session-policy">Loading policy…</p>
+            <div id="sessions-container" class="table-wrap"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Change password</h2></div>
+            <div id="password-alert" hidden></div>
+            <form id="password-form" class="form-grid" novalidate>
+              <div class="field">
+                <label for="current-password">Current password</label>
+                <input id="current-password" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="new-password">New password</label>
+                <input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+                <p class="field-hint">8+ characters including upper, lower and numeric characters.</p>
+              </div>
+              <div class="field">
+                <label for="confirm-password">Confirm new password</label>
+                <input id="confirm-password" type="password" autocomplete="new-password" required>
+              </div>
+              <div class="form-actions">
+                <button id="password-submit" class="btn btn-primary" type="submit">Update password</button>
+                <span class="muted small">Changing the password revokes all other sessions.</span>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================= REPORT MODAL ============================= -->
+  <div id="report-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <div class="modal-head">
+        <h2 id="modal-title">Simulated NCCIA report</h2>
+        <button type="button" class="icon-btn" id="close-report-modal" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="banner banner-warn" role="note">
+          <strong>This is a simulation.</strong> Submitting creates a local record with a simulated reference. No data is transmitted to NCCIA or any external authority, and the reference is not an official case number.
+        </div>
+        <p id="modal-desc" class="muted">Review the details below and give explicit consent to create the demonstration record.</p>
+        <dl class="modal-facts" id="modal-facts"></dl>
+        <div class="field">
+          <label for="report-note">Optional note</label>
+          <textarea id="report-note" rows="3" maxlength="2000" placeholder="Context for this simulated report…"></textarea>
+        </div>
+        <label class="check-line">
+          <input type="checkbox" id="report-consent">
+          <span>I understand this is a simulated record, that no data is transmitted externally, and that the reference is not an official report.</span>
+        </label>
+        <div id="modal-alert" hidden></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="cancel-report">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirm-report" disabled>Create simulated report</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

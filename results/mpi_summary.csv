@@ -1,0 +1,4 @@
+ranks,trials,median_wall_s,speedup,ideal_speedup,efficiency_pct,median_communication_bytes,communication_overhead_s,median_load_balance,execution
+1,3,0.275179,1.0,1,100.0,112168,0.002931,1.0,mpi4py / MPI_COMM_WORLD
+2,3,0.182042,1.512,2,75.6,112170,0.003116,1.0,mpi4py / MPI_COMM_WORLD
+4,3,0.159253,1.728,4,43.2,112174,0.004009,1.0,mpi4py / MPI_COMM_WORLD

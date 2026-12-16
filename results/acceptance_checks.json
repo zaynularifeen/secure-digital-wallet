@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-12-16T00:38:29.935260+00:00",
+  "total": 39,
+  "passed": 39,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "server health and GPU/MPI device disclosure",
+      "passed": true
+    },
+    {
+      "check": "authenticated registration",
+      "passed": true
+    },
+    {
+      "check": "login issues bearer token",
+      "passed": true
+    },
+    {
+      "check": "invalid file type rejected",
+      "passed": true
+    },
+    {
+      "check": "SHA-256 + 64-bit pHash registered",
+      "passed": true
+    },
+    {
+      "check": "stored original is encrypted on disk",
+      "passed": true
+    },
+    {
+      "check": "four authorized source categories exposed",
+      "passed": true
+    },
+    {
+      "check": "unavailable sources disclosed",
+      "passed": true
+    },
+    {
+      "check": "General Scan completed",
+      "passed": true
+    },
+    {
+      "check": "MPI execution used for scan",
+      "passed": true
+    },
+    {
+      "check": "all four source categories searched",
+      "passed": true
+    },
+    {
+      "check": "exact SHA-256 byte match found",
+      "passed": true
+    },
+    {
+      "check": "near-duplicate pHash match above 60%",
+      "passed": true
+    },
+    {
+      "check": "unrelated images filtered by threshold",
+      "passed": true
+    },
+    {
+      "check": "unavailable source status recorded separately",
+      "passed": true
+    },
+    {
+      "check": "deepfake score and model name present for qualifying candidates",
+      "passed": true
+    },
+    {
+      "check": "forensics extracted including GPS restriction",
+      "passed": true
+    },
+    {
+      "check": "Custom Scan restricted to selected sources",
+      "passed": true
+    },
+    {
+      "check": "unknown source selection rejected",
+      "passed": true
+    },
+    {
+      "check": "no-match case recorded separately",
+      "passed": true
+    },
+    {
+      "check": "downloadable evidence package",
+      "passed": true
+    },
+    {
+      "check": "evidence package hash verified",
+      "passed": true
+    },
+    {
+      "check": "evidence manifest includes source, timestamps, hashes and deepfake results",
+      "passed": true
+    },
+    {
+      "check": "reporting requires explicit consent",
+      "passed": true
+    },
+    {
+      "check": "simulated NCCIA handoff recorded without transmission",
+      "passed": true
+    },
+    {
+      "check": "live audit chain verifies",
+      "passed": true
+    },
+    {
+      "check": "deliberate audit tampering detected in copy, live chain intact",
+      "passed": true
+    },
+    {
+      "check": "missing-metadata case handled explicitly",
+      "passed": true
+    },
+    {
+      "check": "deletion control removes encrypted original",
+      "passed": true
+    },
+    {
+      "check": "login sets HttpOnly session and readable CSRF cookies",
+      "passed": true
+    },
+    {
+      "check": "cookie authentication works without Authorization header",
+      "passed": true
+    },
+    {
+      "check": "CSRF blocks cookie-authenticated write without token",
+      "passed": true
+    },
+    {
+      "check": "CSRF-protected write succeeds with token",
+      "passed": true
+    },
+    {
+      "check": "dashboard exposes workspace and security aggregates",
+      "passed": true
+    },
+    {
+      "check": "audit chain exports as JSON and CSV",
+      "passed": true
+    },
+    {
+      "check": "password change revokes old sessions and issues a new cookie",
+      "passed": true
+    },
+    {
+      "check": "old password no longer authenticates",
+      "passed": true
+    },
+    {
+      "check": "session list exposes active sessions",
+      "passed": true
+    },
+    {
+      "check": "session revocation terminates that session",
+      "passed": true
+    }
+  ],
+  "environment": {
+    "status": "ok",
+    "version": "1.0.0",
+    "mpi": {
+      "available": true,
+      "executable": "mpiexec",
+      "configured_ranks": 4
+    },
+    "gpu": {
+      "torch": "2.14.1+cpu",
+      "cuda_available": false,
+      "cuda_compiled": null,
+      "device_count": 0,
+      "device_name": "CPU only",
+      "nvcc_available": false,
+      "kernel_backend": "cpu-fallback (no NVIDIA GPU visible to PyTorch)",
+      "grid_block": {
+        "resize_block": [
+          16,
+          16
+        ],
+        "resize_grid": [
+          196,
+          "batch * channels"
+        ],
+        "normalize_block": 256,
+        "normalize_grid": "ceil(batch * channels * 224 * 224 / 256)"
+      }
+    },
+    "match_threshold": 60.0,
+    "audit_verified": true
+  }
+}

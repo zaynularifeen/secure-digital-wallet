@@ -1,0 +1,17 @@
+.git
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+data/wallet.db
+data/wallet.db-shm
+data/wallet.db-wal
+data/vault
+data/evidence
+data/test_job*.json
+results
+notebooks
+*.zip

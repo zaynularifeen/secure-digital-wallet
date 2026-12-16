@@ -1,0 +1,13 @@
+# Runtime dependencies for the Docker web service. CPU torch is installed separately in Dockerfile.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+pydantic>=2.5
+Pillow>=10.0
+numpy>=1.24
+cryptography>=41.0
+mpi4py>=4.0
+torch>=2.1
+torchvision>=0.16
+transformers>=4.45,<6
+safetensors>=0.4

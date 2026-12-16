@@ -1,0 +1,24 @@
+# Local secrets and account data
+.env
+.env.*
+!.env.example
+
+# Runtime data (may contain private images and account records)
+data/wallet.db*
+data/vault/
+data/evidence/
+data/live-demo/
+
+# Python/runtime caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated deploy bundles and temporary files
+*.zip
+tmp/
+.deploy-checkout/

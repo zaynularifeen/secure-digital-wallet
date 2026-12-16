@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-15T23:52:52.341217+00:00",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "model": {
+    "name": "Deepfake Image Detector (ViT, shivani1511/deepfake-image-detector-new-latest-v2)",
+    "provenance": "Fine-tuned pretrained ViT deepfake image classifier from Hugging Face",
+    "input": "RGB image; ViTImageProcessor resize to 224x224, mean [0.5, 0.5, 0.5], std [0.5, 0.5, 0.5]"
+  },
+  "kernel": {
+    "source": "cuda/preprocess_kernel.cu",
+    "resize_block": [
+      16,
+      16
+    ],
+    "resize_grid": [
+      196,
+      "batch * channels"
+    ],
+    "normalize_block": 256,
+    "normalize_grid": "ceil(batch * channels * 224 * 224 / 256)",
+    "synchronization": "torch.cuda.synchronize() + CUDA events where CUDA is available"
+  },
+  "cpu": {
+    "requested_device": "cpu",
+    "device_actually_used": "CPU only",
+    "cuda_available": false,
+    "kernel_backend": "cpu-fallback (no NVIDIA GPU visible to PyTorch)",
+    "grid_block": {
+      "resize_block": [
+        16,
+        16
+      ],
+      "resize_grid": [
+        196,
+        "batch * channels"
+      ],
+      "normalize_block": 256,
+      "normalize_grid": "ceil(batch * channels * 224 * 224 / 256)"
+    },
+    "model_name": "Deepfake Image Detector (ViT, shivani1511/deepfake-image-detector-new-latest-v2)",
+    "images_measured": 8,
+    "warmup_s": 16.614,
+    "median_preprocess_ms": 554.419,
+    "median_inference_ms": 551.881,
+    "median_gpu_event_ms": 0.0,
+    "median_host_to_device_ms": 0.0,
+    "median_device_to_host_ms": 0.0,
+    "median_total_ms": 554.461,
+    "scores": [
+      25.63,
+      26.76,
+      26.67,
+      27.37,
+      23.68,
+      24.78,
+      25.39,
+      24.23
+    ],
+    "statuses": [
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete"
+    ],
+    "analysis_complete": 8,
+    "sync": "torch.cuda.synchronize() + CUDA events where CUDA is available",
+    "measured_at": "2026-12-15T23:52:42.196599+00:00",
+    "timings": [
+      {
+        "preprocess_ms": 391.07,
+        "inference_ms": 389.763,
+        "device_to_host_ms": 0.0,
+        "total_ms": 391.106
+      },
+      {
+        "preprocess_ms": 560.687,
+        "inference_ms": 559.432,
+        "device_to_host_ms": 0.0,
+        "total_ms": 560.717
+      },
+      {
+        "preprocess_ms": 558.937,
+        "inference_ms": 556.559,
+        "device_to_host_ms": 0.0,
+        "total_ms": 558.988
+      },
+      {
+        "preprocess_ms": 568.657,
+        "inference_ms": 566.683,
+        "device_to_host_ms": 0.0,
+        "total_ms": 568.691
+      },
+      {
+        "preprocess_ms": 539.472,
+        "inference_ms": 537.576,
+        "device_to_host_ms": 0.0,
+        "total_ms": 539.503
+      },
+      {
+        "preprocess_ms": 549.902,
+        "inference_ms": 547.203,
+        "device_to_host_ms": 0.0,
+        "total_ms": 549.934
+      },
+      {
+        "preprocess_ms": 516.416,
+        "inference_ms": 514.319,
+        "device_to_host_ms": 0.0,
+        "total_ms": 516.447
+      },
+      {
+        "preprocess_ms": 595.912,
+        "inference_ms": 593.957,
+        "device_to_host_ms": 0.0,
+        "total_ms": 595.944
+      }
+    ]
+  },
+  "cuda": {
+    "requested_device": "gpu",
+    "device_actually_used": "Tesla T4",
+    "cuda_available": true,
+    "kernel_backend": "cuda-cpp-extension (custom kernels)",
+    "grid_block": {
+      "resize_block": [
+        16,
+        16
+      ],
+      "resize_grid": [
+        196,
+        "batch * channels"
+      ],
+      "normalize_block": 256,
+      "normalize_grid": "ceil(batch * channels * 224 * 224 / 256)"
+    },
+    "model_name": "Deepfake Image Detector (ViT, shivani1511/deepfake-image-detector-new-latest-v2)",
+    "images_measured": 8,
+    "warmup_s": 5.609,
+    "median_preprocess_ms": 1.4,
+    "median_inference_ms": 23.25,
+    "median_gpu_event_ms": 23.213,
+    "median_host_to_device_ms": 0.084,
+    "median_device_to_host_ms": 0.108,
+    "median_total_ms": 26.438,
+    "scores": [
+      25.63,
+      26.76,
+      26.67,
+      27.37,
+      23.68,
+      24.78,
+      25.39,
+      24.23
+    ],
+    "statuses": [
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete"
+    ],
+    "analysis_complete": 8,
+    "sync": "torch.cuda.synchronize() + CUDA events where CUDA is available",
+    "measured_at": "2026-12-15T23:52:51.089367+00:00",
+    "timings": [
+      {
+        "host_to_device_ms": 0.095,
+        "preprocess_ms": 1.719,
+        "gpu_event_ms": 23.257,
+        "inference_ms": 23.293,
+        "device_to_host_ms": 0.117,
+        "total_ms": 26.882
+      },
+      {
+        "host_to_device_ms": 0.08,
+        "preprocess_ms": 1.371,
+        "gpu_event_ms": 23.246,
+        "inference_ms": 23.275,
+        "device_to_host_ms": 0.093,
+        "total_ms": 26.529
+      },
+      {
+        "host_to_device_ms": 0.079,
+        "preprocess_ms": 1.261,
+        "gpu_event_ms": 23.192,
+        "inference_ms": 23.219,
+        "device_to_host_ms": 0.112,
+        "total_ms": 26.216
+      },
+      {
+        "host_to_device_ms": 0.074,
+        "preprocess_ms": 1.314,
+        "gpu_event_ms": 23.184,
+        "inference_ms": 23.228,
+        "device_to_host_ms": 0.092,
+        "total_ms": 26.346
+      },
+      {
+        "host_to_device_ms": 0.088,
+        "preprocess_ms": 1.236,
+        "gpu_event_ms": 23.583,
+        "inference_ms": 23.637,
+        "device_to_host_ms": 0.119,
+        "total_ms": 26.684
+      },
+      {
+        "host_to_device_ms": 0.089,
+        "preprocess_ms": 1.429,
+        "gpu_event_ms": 23.235,
+        "inference_ms": 23.271,
+        "device_to_host_ms": 0.095,
+        "total_ms": 26.856
+      },
+      {
+        "host_to_device_ms": 0.081,
+        "preprocess_ms": 1.455,
+        "gpu_event_ms": 13.752,
+        "inference_ms": 13.793,
+        "device_to_host_ms": 0.105,
+        "total_ms": 17.057
+      },
+      {
+        "host_to_device_ms": 0.096,
+        "preprocess_ms": 1.683,
+        "gpu_event_ms": 14.135,
+        "inference_ms": 14.173,
+        "device_to_host_ms": 0.123,
+        "total_ms": 18.946
+      }
+    ]
+  },
+  "comparison": {
+    "cpu": {
+      "device": "CPU only",
+      "backend": "cpu-fallback (no NVIDIA GPU visible to PyTorch)",
+      "median_preprocess_ms": 554.419,
+      "median_inference_ms": 551.881,
+      "median_total_ms": 554.461,
+      "images": 8
+    },
+    "cuda": {
+      "device": "Tesla T4",
+      "backend": "cuda-cpp-extension (custom kernels)",
+      "cuda_available": true,
+      "median_preprocess_ms": 1.4,
+      "median_inference_ms": 23.25,
+      "median_host_to_device_ms": 0.084,
+      "median_device_to_host_ms": 0.108,
+      "median_gpu_event_ms": 23.213,
+      "median_total_ms": 26.438,
+      "speedup_vs_cpu": 20.972,
+      "images": 8,
+      "note": "CUDA events synchronised; transfers reported separately."
+    }
+  },
+  "gpu_evidence_status": "collected"
+}
